@@ -14,22 +14,20 @@ Claude Code · Codex CLI용 워크플로우 플러그인. 원칙은 하나다: *
 - **베이스 유지** — 이후의 모든 편집은 컨벤션과 최소 diff를 지키고, 베이스를 바꾸는 결정은 사용자에게 먼저 묻는다.
 - **증거로 검문** — 큰 작업은 단계로 쪼개고, 단계마다 감시자 패널이 병렬로 검증한다. 말로 하는 확신은 증거가 아니다 — **명령과 그 출력만이 증거다.**
 
-[haejwo](https://github.com/jungzuna/haejwo)에서 영감을 받았다. haejwo가 "비싼 모델은 판단만, 실행은 위임"을 강제한다면, miri는 "이해 없이 수정하지 않기"를 강제한다.
-
-## 스킬 (8)
+스킬 (8)
 
 설치 후 외울 명령어는 없다 — 상황에 맞는 스킬이 알아서 발동한다. 수동 호출은 `/miri:codebase-scan`처럼 슬래시 명령으로.
 
-| 스킬 | 발동 시점 | 하는 일 |
-|---|---|---|
-| `codebase-scan` | 기존 프로젝트 작업 시작 | 전체 분석 → `BASE.md` 생성 |
-| `base-founder` | 빈 프로젝트 시작 | 도메인 판별 → 인터뷰 → 베이스 결정 → 뼈대 생성 |
-| `base-keeper` | 편집 직전 | 컨벤션 준수, 최소 diff, 베이스 변경은 승인제 |
-| `checkpoint` | 큰 작업 시작 | 단계 계획 → 단계마다 증거 붙은 보고 → 검문 후 진행 |
-| `lean-context` | 탐색·읽기 직전 | 검색 먼저 조준 읽기, 서브에이전트 위임, 중복 제거 |
-| `readme-keeper` | 작업 마무리 | README 작성·동기화 (무엇을 → 스택 → 실행법) |
-| `live-progress` | 긴 명령 실행 | `[████░░░░] N/M` 실시간 블록 진행 바, 가짜 퍼센트 금지 |
-| `env-keeper` | Python 작업 시작 | 코드보다 uv 가상환경 먼저, `##` 카테고리별 requirements.txt |
+| 스킬              | 발동 시점               | 하는 일                                                          |
+| ----------------- | ----------------------- | ---------------------------------------------------------------- |
+| `codebase-scan` | 기존 프로젝트 작업 시작 | 전체 분석 →`BASE.md` 생성                                     |
+| `base-founder`  | 빈 프로젝트 시작        | 도메인 판별 → 인터뷰 → 베이스 결정 → 뼈대 생성                |
+| `base-keeper`   | 편집 직전               | 컨벤션 준수, 최소 diff, 베이스 변경은 승인제                     |
+| `checkpoint`    | 큰 작업 시작            | 단계 계획 → 단계마다 증거 붙은 보고 → 검문 후 진행             |
+| `lean-context`  | 탐색·읽기 직전         | 검색 먼저 조준 읽기, 서브에이전트 위임, 중복 제거                |
+| `readme-keeper` | 작업 마무리             | README 작성·동기화 (무엇을 → 스택 → 실행법)                   |
+| `live-progress` | 긴 명령 실행            | `[████░░░░] N/M` 실시간 블록 진행 바, 가짜 퍼센트 금지 |
+| `env-keeper`    | Python 작업 시작        | 코드보다 uv 가상환경 먼저,`##` 카테고리별 requirements.txt     |
 
 `base-founder`는 도메인 라우터다: 만드는 것에 맞는 참고 문서(`references/` — webapp · ml · game · automation)를 읽어 인터뷰와 제안에 반영하고, 모르는 도메인이면 문서 신설을 제안한다.
 
@@ -37,12 +35,12 @@ Claude Code · Codex CLI용 워크플로우 플러그인. 원칙은 하나다: *
 
 checkpoint의 자동 모드에서 사용자 확인을 대신하는 역할들. 문제가 있을 때만 사용자를 호출한다.
 
-| 에이전트 | 모델 | 렌즈 |
-|---|---|---|
-| `worker` | haiku (저비용) | 실행자 — 반복 편집·테스트 실행 같은 기계적 잡무 |
-| `fact-checker` | 상속 | "주장이 사실인가" — 직접 재실행, 지어낸 API 탐지 |
-| `base-auditor` | sonnet | "베이스를 지켰는가" — 컨벤션, 최소 diff, 무승인 변경 |
-| `security-watcher` | 상속 | "악용될 수 있는가" — 인증·입력·시크릿을 건드리는 단계에만 조건부 투입 |
+| 에이전트             | 모델           | 렌즈                                                                     |
+| -------------------- | -------------- | ------------------------------------------------------------------------ |
+| `worker`           | haiku (저비용) | 실행자 — 반복 편집·테스트 실행 같은 기계적 잡무                        |
+| `fact-checker`     | 상속           | "주장이 사실인가" — 직접 재실행, 지어낸 API 탐지                        |
+| `base-auditor`     | sonnet         | "베이스를 지켰는가" — 컨벤션, 최소 diff, 무승인 변경                    |
+| `security-watcher` | 상속           | "악용될 수 있는가" — 인증·입력·시크릿을 건드리는 단계에만 조건부 투입 |
 
 ## 설치
 
@@ -88,10 +86,10 @@ miri/
 
 **완료**
 
-- [x] 스킬 8종 — 분석·베이스·검문·진행 바·환경 규율의 전체 워크플로우
-- [x] 역할 세분화 — 생산자 / 실행자(worker, haiku 티어링) / 감시자 패널(fact-checker · base-auditor · security-watcher)
-- [x] base-founder 도메인 라우터 — webapp/ml/game/automation references, 미지 도메인은 문서 신설 제안
-- [x] Codex CLI 듀얼호스트 포장 — `.codex-plugin` + `.agents/plugins/marketplace.json`, 스킬은 미러 없이 공유
+- [X] 스킬 8종 — 분석·베이스·검문·진행 바·환경 규율의 전체 워크플로우
+- [X] 역할 세분화 — 생산자 / 실행자(worker, haiku 티어링) / 감시자 패널(fact-checker · base-auditor · security-watcher)
+- [X] base-founder 도메인 라우터 — webapp/ml/game/automation references, 미지 도메인은 문서 신설 제안
+- [X] Codex CLI 듀얼호스트 포장 — `.codex-plugin` + `.agents/plugins/marketplace.json`, 스킬은 미러 없이 공유
 
 **예정**
 
