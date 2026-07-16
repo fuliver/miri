@@ -91,13 +91,6 @@ miri/
 - [X] base-founder 도메인 라우터 — webapp/ml/game/automation references, 미지 도메인은 문서 신설 제안
 - [X] Codex CLI 듀얼호스트 포장 — `.codex-plugin` + `.agents/plugins/marketplace.json`, 스킬은 미러 없이 공유
 
-**예정**
-
-- [ ] 훅 — `BASE.md` 없이 코드 파일을 편집하려 하면 PreToolUse 훅이 물리적으로 차단 (부탁 → 강제로 승격)
-- [ ] 테스트 — haejwo의 `tests/test_hooks.py` 방식
-- [ ] Codex CLI 실측 검증 (haejwo 원칙: "추측이 아니라 실측")
-- [ ] 교차 벤더 감시자 — codex 등 다른 회사 모델의 리뷰
-
 ## 라이선스
 
 [Apache-2.0](LICENSE)
