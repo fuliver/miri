@@ -1,0 +1,14 @@
+{
+  "name": "miri",
+  "version": "0.3.0",
+  "description": "miri (미리) — everything, beforehand. Analyze-first, base-preserving plugin: scan the codebase and record BASE.md before any edit (or decide the base with the user on an empty project), then keep every change on-base with minimal diffs, staged checkpoints with evidence, live progress bars, and uv-first environment discipline.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "miri (미리)",
+    "shortDescription": "miri — everything, beforehand; analyze first, preserve the base",
+    "capabilities": [
+      "Instructions"
+    ],
+    "category": "Productivity"
+  }
+}

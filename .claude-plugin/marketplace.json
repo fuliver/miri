@@ -1,0 +1,14 @@
+{
+  "name": "miri",
+  "owner": {
+    "name": "fuliver"
+  },
+  "description": "Marketplace for miri (미리) — everything, beforehand. Analyze-first, base-preserving workflow plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "miri",
+      "source": "./miri",
+      "description": "Before touching an existing codebase, scan the whole thing and write BASE.md; every edit afterwards must respect the documented base — conventions, architecture, and minimal-diff discipline."
+    }
+  ]
+}

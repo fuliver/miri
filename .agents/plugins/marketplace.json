@@ -1,0 +1,19 @@
+{
+  "name": "miri",
+  "interface": {
+    "displayName": "miri (미리)"
+  },
+  "plugins": [
+    {
+      "name": "miri",
+      "source": {
+        "source": "local",
+        "path": "./miri"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 로컬 Claude Code 세션 설정 (플러그인 소스와 무관)
+.claude/settings.local.json

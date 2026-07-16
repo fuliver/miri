@@ -1,0 +1,17 @@
+{
+  "name": "miri",
+  "displayName": "miri (미리)",
+  "description": "miri (미리) — everything, beforehand. Analyze-first, base-preserving plugin for Claude Code: when work starts on an existing codebase, scan the whole structure and record it in BASE.md before any edit; on an empty project, decide the base with the user first. Afterwards every change follows the documented conventions with minimal diffs, staged checkpoints verified by a parallel watcher panel (fact-checker, base-auditor, conditional security-watcher) with a low-cost worker tier for mechanical chores, live progress bars for long commands, and uv-first environment discipline.",
+  "version": "0.3.0",
+  "author": {
+    "name": "fuliver"
+  },
+  "keywords": [
+    "analysis",
+    "codebase-scan",
+    "conventions",
+    "minimal-diff",
+    "checkpoint",
+    "workflow"
+  ]
+}
